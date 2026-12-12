@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Smart Education Career Academy | Best Competitive Coaching in Barra-2, Kanpur</title>
-  <meta name="description" content="Smart Education Career Academy in Barra-2, Kanpur led by Ajeet Pratap Singh (Ajeet Sir). Offline batches & Online CBT Mock Tests for SSC, Bank, Railway, UP Police, UPSI, UPSSSC PET, CTET & TET." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -41,10 +40,9 @@
         <a href="#about" class="hover:text-blue-800 transition">About</a>
         <a href="#courses" class="hover:text-blue-800 transition">Courses (18+)</a>
         <a href="#test-series" class="text-blue-800 font-bold flex items-center gap-1">
-          Online Test Series <span class="bg-red-100 text-red-600 text-[10px] px-1.5 py-0.5 rounded animate-pulse">LIVE CBT</span>
+          Online Test Series <span class="bg-red-100 text-red-600 text-[10px] px-1.5 py-0.5 rounded">CBT</span>
         </a>
         <a href="#facilities" class="hover:text-blue-800 transition">Facilities</a>
-        <a href="#reviews" class="hover:text-blue-800 transition">Reviews</a>
         <a href="#enquiry" class="hover:text-blue-800 transition">Enquiry</a>
       </nav>
 
@@ -121,19 +119,14 @@
             <p class="text-xs text-slate-600 mt-0.5">Attempt Free Demo Mock Test & Unlock Full Exam Test Packs</p>
           </li>
         </ul>
-        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-          <a href="https://play.google.com/store/apps/details?id=com.time4learning.smarteducationcareeracademy" target="_blank" class="text-slate-600 hover:text-blue-800 font-semibold">
-            📲 Download Android App
-          </a>
-          <a href="#test-series" class="font-bold text-blue-700 hover:underline">
-            Start Free Mock Test →
-          </a>
-        </div>
+        <a href="#test-series" class="block text-center mt-4 text-xs font-bold text-blue-700 hover:underline">
+          Start Free Mock Test →
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ONLINE CBT TEST SERIES SECTION -->
+  <!-- ONLINE CBT TEST SERIES SECTION (Hardcoded + Auto-Sync Safe) -->
   <section id="test-series" class="py-16 px-4 bg-gradient-to-b from-blue-50 to-white border-b border-slate-200">
     <div class="max-w-6xl mx-auto">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
@@ -145,7 +138,7 @@
           <p class="text-sm text-slate-600 mt-1">Practice on real exam-pattern interface with timer, negative marking & instant scorecard.</p>
         </div>
 
-        <!-- Secure Access Code Unlock Box (No Public Password Shown) -->
+        <!-- Secure Access Code Box (No Demo Password Displayed) -->
         <div id="unlockBoxContainer" class="bg-white p-3.5 rounded-xl border border-slate-300 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
           <div class="text-xs">
             <p class="font-bold text-slate-800">Already Purchased?</p>
@@ -162,13 +155,71 @@
 
       <!-- Status Banner when Unlocked -->
       <div id="unlockedBanner" class="hidden mb-6 bg-emerald-50 border border-emerald-300 text-emerald-900 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-between">
-        <span>🎉 Pro Test Series Active! All paid mock tests are unlocked for your session.</span>
+        <span>🎉 Pro Test Series Active! All paid mock tests are unlocked for your account.</span>
         <button onclick="lockTests()" class="text-xs underline text-emerald-700 hover:text-emerald-950 font-bold">Logout / Lock</button>
       </div>
 
-      <!-- Dynamic Test Cards Grid -->
+      <!-- Test Cards Grid (Pre-Rendered so it NEVER disappears!) -->
       <div id="mockTestGrid" class="grid md:grid-cols-3 gap-6">
-        <div class="col-span-full text-center py-10 text-sm text-slate-500">Loading latest mock tests from Academy Sheet...</div>
+        <!-- Card 1: Free Demo -->
+        <div class="bg-white rounded-2xl border-2 border-emerald-500 p-6 shadow-sm flex flex-col justify-between relative">
+          <span class="absolute -top-3 right-4 bg-emerald-600 text-white text-[10px] font-extrabold uppercase px-3 py-1 rounded-full shadow">
+            FREE DEMO
+          </span>
+          <div>
+            <p class="text-xs font-bold text-emerald-700 uppercase">Online CBT Mock</p>
+            <h4 class="text-lg font-extrabold text-blue-950 mt-1">All-India Mini Mock Test #01 (Demo)</h4>
+            <ul class="text-xs text-slate-700 space-y-2 border-t border-slate-100 pt-3 mt-3 mb-6">
+              <li>❓ <strong>Questions:</strong> 5 Exam-Level MCQs</li>
+              <li>⏱️ <strong>Duration:</strong> 5 Minutes (Live Timer)</li>
+              <li>⚖️ <strong>Marking:</strong> +2.0 Correct / -0.50 Wrong</li>
+              <li class="font-semibold text-emerald-700">🔓 Ready to Attempt</li>
+            </ul>
+          </div>
+          <button onclick="startMockTest('MOCK_FREE')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm shadow transition">
+            Start Mock Test →
+          </button>
+        </div>
+
+        <!-- Card 2: SSC Pro -->
+        <div class="bg-white rounded-2xl border-2 border-slate-200 p-6 shadow-sm flex flex-col justify-between relative">
+          <span class="paid-badge absolute -top-3 right-4 bg-amber-400 text-blue-950 text-[10px] font-extrabold uppercase px-3 py-1 rounded-full shadow">
+            PRO SERIES
+          </span>
+          <div>
+            <p class="text-xs font-bold text-blue-700 uppercase">Online CBT Mock</p>
+            <h4 class="text-lg font-extrabold text-blue-950 mt-1">SSC CGL / CHSL / NTPC Pro Mock #01</h4>
+            <ul class="text-xs text-slate-700 space-y-2 border-t border-slate-100 pt-3 mt-3 mb-6">
+              <li>❓ <strong>Questions:</strong> 5 Exam-Level MCQs</li>
+              <li>⏱️ <strong>Duration:</strong> 5 Minutes (Live Timer)</li>
+              <li>⚖️ <strong>Marking:</strong> +2.0 Correct / -0.50 Wrong</li>
+              <li class="paid-status font-semibold text-amber-700">🔒 Locked (Purchase Pack to Unlock)</li>
+            </ul>
+          </div>
+          <button onclick="handlePaidTestClick('SSC_PRO_1', 'SSC CGL / CHSL / NTPC Pro Mock #01')" class="paid-btn w-full bg-amber-500 hover:bg-amber-400 text-blue-950 font-bold py-3 rounded-xl text-sm shadow transition">
+            Buy & Unlock @ ₹199
+          </button>
+        </div>
+
+        <!-- Card 3: UPP Pro -->
+        <div class="bg-white rounded-2xl border-2 border-slate-200 p-6 shadow-sm flex flex-col justify-between relative">
+          <span class="paid-badge absolute -top-3 right-4 bg-amber-400 text-blue-950 text-[10px] font-extrabold uppercase px-3 py-1 rounded-full shadow">
+            PRO SERIES
+          </span>
+          <div>
+            <p class="text-xs font-bold text-blue-700 uppercase">Online CBT Mock</p>
+            <h4 class="text-lg font-extrabold text-blue-950 mt-1">UP Police / UPSI / PET Pro Mock #01</h4>
+            <ul class="text-xs text-slate-700 space-y-2 border-t border-slate-100 pt-3 mt-3 mb-6">
+              <li>❓ <strong>Questions:</strong> 5 Exam-Level MCQs</li>
+              <li>⏱️ <strong>Duration:</strong> 5 Minutes (Live Timer)</li>
+              <li>⚖️ <strong>Marking:</strong> +2.0 Correct / -0.50 Wrong</li>
+              <li class="paid-status font-semibold text-amber-700">🔒 Locked (Purchase Pack to Unlock)</li>
+            </ul>
+          </div>
+          <button onclick="handlePaidTestClick('UPP_PRO_1', 'UP Police / UPSI / PET Pro Mock #01')" class="paid-btn w-full bg-amber-500 hover:bg-amber-400 text-blue-950 font-bold py-3 rounded-xl text-sm shadow transition">
+            Buy & Unlock @ ₹199
+          </button>
+        </div>
       </div>
 
       <!-- Paid Subscription Packs Banner -->
@@ -220,7 +271,7 @@
     </div>
   </section>
 
-  <!-- Courses Section (All 18 Courses with Category Filter) -->
+  <!-- Courses Section -->
   <section id="courses" class="py-14 px-4 bg-slate-100 border-y border-slate-200">
     <div class="max-w-6xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-8">
@@ -281,34 +332,6 @@
     </div>
   </section>
 
-  <!-- Student Reviews Section -->
-  <section id="reviews" class="py-14 px-4 bg-slate-100 border-t border-slate-200">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Student Feedback</span>
-        <h3 class="text-2xl sm:text-3xl font-extrabold text-blue-950 mt-1">What Our Students Say (5.0 ★)</h3>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-          <div class="text-amber-400 text-sm mb-2">★★★★★</div>
-          <p class="text-xs text-slate-600 leading-relaxed mb-4">"One of the best competitive coaching centres in Barra-2. Highly qualified faculty for Maths and GS, and teachers are very patient with doubts."</p>
-          <p class="font-bold text-blue-950 text-xs">— Kumar Gaurav (SSC Aspirant)</p>
-        </div>
-        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-          <div class="text-amber-400 text-sm mb-2">★★★★★</div>
-          <p class="text-xs text-slate-600 leading-relaxed mb-4">"Best competitive exams coaching with updated study material and regular practice tests. Ajeet Sir's guidance keeps everyone motivated."</p>
-          <p class="font-bold text-blue-950 text-xs">— Vaishnavi Gupta (Banking & PET)</p>
-        </div>
-        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-          <div class="text-amber-400 text-sm mb-2">★★★★★</div>
-          <p class="text-xs text-slate-600 leading-relaxed mb-4">"Quality courses, supportive environment, and clean campus facilities. Great place for UP Police, TET, and SSC preparation in South Kanpur."</p>
-          <p class="font-bold text-blue-950 text-xs">— Kuldeep Pal (UPP / TET Aspirant)</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Direct WhatsApp Admission Enquiry & Location -->
   <section id="enquiry" class="py-14 px-4 bg-blue-950 text-white">
     <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-start">
@@ -332,13 +355,6 @@
             <div>
               <p class="font-bold">Phone & WhatsApp:</p>
               <p class="text-blue-200">+91 8052764669</p>
-            </div>
-          </div>
-          <div class="flex items-start gap-3">
-            <span class="text-amber-400 text-lg">🕖</span>
-            <div>
-              <p class="font-bold">Campus Timings:</p>
-              <p class="text-blue-200">Monday – Saturday: 7:00 AM to 7:00 PM</p>
             </div>
           </div>
         </div>
@@ -511,20 +527,13 @@
   </div>
 
   <script>
-    // =========================================================================
-    // 1. QUESTIONS SHEET CSV URL (APNA 2PACX PUBLISHED CSV LINK YAHAN DALEIN)
-    // =========================================================================
     const QUESTIONS_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1oNrxAYidieyuEXmQWD2mxjnawKZoF_WoYyxDJV4t99c/export?format=csv";
+    const VALID_ACCESS_CODES = ["SECA-101", "SECA-102", "SECA-103", "AJEET-PRO"];
 
-    // 2. ACCESS CODES SHEET CSV URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTgaKe1MCDVmzsl4B8Tp-_aCmGD9bPkPbKHPz9QUbB6yD89afRJE0A5JqprDiprYczdUZi-nKJZDdhF/pub?gid=414989525&single=true&output=csv";
-
-    // Private Master Codes (Website UI par kahin nahi dikhenge - sirf Ajeet Sir ke paas rahenge)
-    let VALID_ACCESS_CODES = ["SECA-101", "SECA-102", "SECA-103", "AJEET-PRO"];
-
-    const FALLBACK_TESTS = {
+    let allTestsMap = {
       "MOCK_FREE": {
         id: "MOCK_FREE",
-        title: "All-India Mini Mock Test #01 (Free Demo)",
+        title: "All-India Mini Mock Test #01 (Demo)",
         type: "FREE",
         questions: [
           { q: "If a train 150 m long passes a pole in 15 seconds, what is the speed of the train in km/hr?", options: ["32 km/hr", "36 km/hr", "40 km/hr", "45 km/hr"], ans: 1 },
@@ -560,8 +569,77 @@
       }
     };
 
-    let allTestsMap = {};
+    function isUserUnlocked() {
+      const saved = (localStorage.getItem('seca_active_code') || '').toUpperCase();
+      return saved !== '' && VALID_ACCESS_CODES.includes(saved);
+    }
 
+    function updateLockUI() {
+      const unlocked = isUserUnlocked();
+      document.getElementById('unlockedBanner').classList.toggle('hidden', !unlocked);
+      document.getElementById('unlockBoxContainer').classList.toggle('hidden', unlocked);
+
+      document.querySelectorAll('.paid-badge').forEach(el => {
+        el.textContent = unlocked ? 'UNLOCKED PRO' : 'PRO SERIES';
+        el.className = unlocked
+          ? 'paid-badge absolute -top-3 right-4 bg-blue-900 text-amber-400 text-[10px] font-extrabold uppercase px-3 py-1 rounded-full shadow'
+          : 'paid-badge absolute -top-3 right-4 bg-amber-400 text-blue-950 text-[10px] font-extrabold uppercase px-3 py-1 rounded-full shadow';
+      });
+
+      document.querySelectorAll('.paid-status').forEach(el => {
+        el.textContent = unlocked ? '🔓 Ready to Attempt' : '🔒 Locked (Purchase Pack to Unlock)';
+        el.className = unlocked
+          ? 'paid-status font-semibold text-emerald-700'
+          : 'paid-status font-semibold text-amber-700';
+      });
+
+      document.querySelectorAll('.paid-btn').forEach(btn => {
+        btn.textContent = unlocked ? 'Start Mock Test →' : 'Buy & Unlock @ ₹199';
+        btn.className = unlocked
+          ? 'paid-btn w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-3 rounded-xl text-sm shadow transition'
+          : 'paid-btn w-full bg-amber-500 hover:bg-amber-400 text-blue-950 font-bold py-3 rounded-xl text-sm shadow transition';
+      });
+    }
+
+    function handlePaidTestClick(testId, testTitle) {
+      if (isUserUnlocked()) {
+        startMockTest(testId);
+      } else {
+        openBuyModal(testTitle, 199);
+      }
+    }
+
+    function unlockTests() {
+      const code = document.getElementById('accessCodeInput').value.trim().toUpperCase();
+      if (VALID_ACCESS_CODES.includes(code)) {
+        localStorage.setItem('seca_active_code', code);
+        updateLockUI();
+        alert("Success! Your Pro Test Series is now unlocked.");
+      } else {
+        alert("Invalid Access Code! Please purchase a Test Pack or contact Ajeet Sir on WhatsApp (+91 8052764669).");
+      }
+    }
+
+    function lockTests() {
+      localStorage.removeItem('seca_active_code');
+      document.getElementById('accessCodeInput').value = '';
+      updateLockUI();
+    }
+
+    function openBuyModal(packName, price) {
+      document.getElementById('modalPackTitle').textContent = packName;
+      document.getElementById('modalPackPrice').textContent = `₹${price}`;
+      document.getElementById('upiPayLink').href = `upi://pay?pa=8052764669@ybl&pn=Smart%20Education%20Career%20Academy&am=${price}&cu=INR`;
+      const waMsg = `Hello Ajeet Sir,%0AI want to purchase *${encodeURIComponent(packName)}* (₹${price}).%0APlease verify my payment and share my private Test Series Access Code.`;
+      document.getElementById('whatsappConfirmLink').href = `https://wa.me/918052764669?text=${waMsg}`;
+      document.getElementById('buyModal').classList.remove('hidden');
+    }
+
+    function closeBuyModal() {
+      document.getElementById('buyModal').classList.add('hidden');
+    }
+
+    // Background Sync from Google Sheet (Safely updates questions without hiding cards)
     function parseCSV(text) {
       const rows = [];
       let row = [], col = '', inQuotes = false;
@@ -588,133 +666,61 @@
       return rows;
     }
 
-    async function loadValidCodesFromSheet() {
-      if (!CODES_SHEET_CSV_URL) return;
+    async function syncSheetQuestions() {
+      if (window.location.protocol === 'file:' || !QUESTIONS_SHEET_CSV_URL) return;
       try {
-        const sep = CODES_SHEET_CSV_URL.includes('?') ? '&' : '?';
-        const res = await fetch(CODES_SHEET_CSV_URL + sep + 't=' + Date.now());
+        const res = await fetch(QUESTIONS_SHEET_CSV_URL + "&t=" + Date.now());
         if (!res.ok) return;
-        const rows = parseCSV(await res.text());
-        const sheetCodes = [];
-        for (let i = 1; i < rows.length; i++) {
-          if (rows[i][0]) sheetCodes.push(rows[i][0].trim().toUpperCase());
-        }
-        if (sheetCodes.length > 0) VALID_ACCESS_CODES = sheetCodes;
-      } catch (e) {}
-    }
-
-    function isUserUnlocked() {
-      const savedCode = (localStorage.getItem('seca_active_code') || '').toUpperCase();
-      return savedCode !== '' && VALID_ACCESS_CODES.includes(savedCode);
-    }
-
-    async function loadTestsFromSheet() {
-      await loadValidCodesFromSheet();
-      try {
-        const sep = QUESTIONS_SHEET_CSV_URL.includes('?') ? '&' : '?';
-        const res = await fetch(QUESTIONS_SHEET_CSV_URL + sep + 't=' + Date.now());
-        if (!res.ok) throw new Error("Sheet fetch failed");
         const csvText = await res.text();
+        if (csvText.trim().startsWith('<')) return;
         const rows = parseCSV(csvText);
         const grouped = {};
         const ansMap = { 'A': 0, 'B': 1, 'C': 2, 'D': 3, '0': 0, '1': 1, '2': 2, '3': 3 };
-
         for (let i = 1; i < rows.length; i++) {
           const [testId, testTitle, type, q, optA, optB, optC, optD, correct] = rows[i];
           if (!testId || !q) continue;
           if (!grouped[testId]) {
-            grouped[testId] = {
-              id: testId,
-              title: testTitle || testId,
-              type: (type || 'PAID').toUpperCase(),
-              questions: []
-            };
+            grouped[testId] = { id: testId, title: testTitle || testId, type: (type || 'PAID').toUpperCase(), questions: [] };
           }
           grouped[testId].questions.push({
-            q,
-            options: [optA || '', optB || '', optC || '', optD || ''],
-            ans: ansMap[(correct || 'A').toUpperCase()] ?? 0
+            q, options: [optA || '', optB || '', optC || '', optD || ''], ans: ansMap[(correct || 'A').toUpperCase()] ?? 0
           });
         }
-        allTestsMap = Object.keys(grouped).length > 0 ? grouped : FALLBACK_TESTS;
-      } catch (err) {
-        allTestsMap = FALLBACK_TESTS;
-      }
-      renderTestCards();
+        if (Object.keys(grouped).length > 0) {
+          allTestsMap = grouped;
+          const grid = document.getElementById('mockTestGrid');
+          grid.innerHTML = Object.values(allTestsMap).map(test => {
+            const isFree = test.type === 'FREE';
+            return `
+              <div class="bg-white rounded-2xl border-2 ${isFree ? 'border-emerald-500' : 'border-slate-200'} p-6 shadow-sm flex flex-col justify-between relative">
+                <span class="${isFree ? '' : 'paid-badge'} absolute -top-3 right-4 ${isFree ? 'bg-emerald-600 text-white' : 'bg-amber-400 text-blue-950'} text-[10px] font-extrabold uppercase px-3 py-1 rounded-full shadow">
+                  ${isFree ? 'FREE DEMO' : 'PRO SERIES'}
+                </span>
+                <div>
+                  <p class="text-xs font-bold ${isFree ? 'text-emerald-700' : 'text-blue-700'} uppercase">Online CBT Mock</p>
+                  <h4 class="text-lg font-extrabold text-blue-950 mt-1">${test.title}</h4>
+                  <ul class="text-xs text-slate-700 space-y-2 border-t border-slate-100 pt-3 mt-3 mb-6">
+                    <li>❓ <strong>Questions:</strong> ${test.questions.length} Exam-Level MCQs</li>
+                    <li>⏱️ <strong>Duration:</strong> ${Math.max(1, test.questions.length)} Minutes (Live Timer)</li>
+                    <li>⚖️ <strong>Marking:</strong> +2.0 Correct / -0.50 Wrong</li>
+                    <li class="${isFree ? 'text-emerald-700' : 'paid-status text-amber-700'} font-semibold">
+                      ${isFree ? '🔓 Ready to Attempt' : '🔒 Locked (Purchase Pack to Unlock)'}
+                    </li>
+                  </ul>
+                </div>
+                ${isFree
+                  ? `<button onclick="startMockTest('${test.id}')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm shadow transition">Start Mock Test →</button>`
+                  : `<button onclick="handlePaidTestClick('${test.id}', '${test.title.replace(/'/g, "\\'")}')" class="paid-btn w-full bg-amber-500 hover:bg-amber-400 text-blue-950 font-bold py-3 rounded-xl text-sm shadow transition">Buy & Unlock @ ₹199</button>`
+                }
+              </div>
+            `;
+          }).join('');
+          updateLockUI();
+        }
+      } catch (e) {}
     }
 
-    function renderTestCards() {
-      const grid = document.getElementById('mockTestGrid');
-      const unlocked = isUserUnlocked();
-      document.getElementById('unlockedBanner').classList.toggle('hidden', !unlocked);
-      document.getElementById('unlockBoxContainer').classList.toggle('hidden', unlocked);
-
-      grid.innerHTML = Object.values(allTestsMap).map(test => {
-        const isFree = test.type === 'FREE';
-        const canAttempt = isFree || unlocked;
-        const mins = Math.max(1, test.questions.length);
-
-        return `
-          <div class="bg-white rounded-2xl border-2 ${isFree ? 'border-emerald-500' : 'border-slate-200'} p-6 shadow-sm flex flex-col justify-between relative">
-            <span class="absolute -top-3 right-4 ${isFree ? 'bg-emerald-600 text-white' : (unlocked ? 'bg-blue-900 text-amber-400' : 'bg-amber-400 text-blue-950')} text-[10px] font-extrabold uppercase px-3 py-1 rounded-full shadow">
-              ${isFree ? 'FREE DEMO' : (unlocked ? 'UNLOCKED PRO' : 'PRO SERIES')}
-            </span>
-            <div>
-              <p class="text-xs font-bold ${isFree ? 'text-emerald-700' : 'text-blue-700'} uppercase">Online CBT Mock</p>
-              <h4 class="text-lg font-extrabold text-blue-950 mt-1">${test.title}</h4>
-              <ul class="text-xs text-slate-700 space-y-2 border-t border-slate-100 pt-3 mt-3 mb-6">
-                <li>❓ <strong>Questions:</strong> ${test.questions.length} Exam-Level MCQs</li>
-                <li>⏱️ <strong>Duration:</strong> ${mins} Minutes (Live Timer)</li>
-                <li>⚖️ <strong>Marking:</strong> +2.0 Correct / -0.50 Wrong</li>
-                <li class="font-semibold ${canAttempt ? 'text-emerald-700' : 'text-amber-700'}">
-                  ${canAttempt ? '🔓 Ready to Attempt' : '🔒 Locked (Purchase Pack to Unlock)'}
-                </li>
-              </ul>
-            </div>
-            ${canAttempt
-              ? `<button onclick="startMockTest('${test.id}')" class="w-full ${isFree ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-blue-900 hover:bg-blue-800'} text-white font-bold py-3 rounded-xl text-sm shadow transition">
-                  Start Mock Test →
-                </button>`
-              : `<button onclick="openBuyModal('${test.title}', 199)" class="w-full bg-amber-500 hover:bg-amber-400 text-blue-950 font-bold py-3 rounded-xl text-sm shadow transition">
-                  Buy & Unlock @ ₹199
-                </button>`
-            }
-          </div>
-        `;
-      }).join('');
-    }
-
-    function unlockTests() {
-      const code = document.getElementById('accessCodeInput').value.trim().toUpperCase();
-      if (VALID_ACCESS_CODES.includes(code)) {
-        localStorage.setItem('seca_active_code', code);
-        renderTestCards();
-        alert("Success! Your Pro Test Series is now unlocked.");
-      } else {
-        alert("Invalid or Expired Access Code! Please purchase a Test Pack or contact Ajeet Sir on WhatsApp (+91 8052764669).");
-      }
-    }
-
-    function lockTests() {
-      localStorage.removeItem('seca_active_code');
-      document.getElementById('accessCodeInput').value = '';
-      renderTestCards();
-    }
-
-    function openBuyModal(packName, price) {
-      document.getElementById('modalPackTitle').textContent = packName;
-      document.getElementById('modalPackPrice').textContent = `₹${price}`;
-      document.getElementById('upiPayLink').href = `upi://pay?pa=8052764669@ybl&pn=Smart%20Education%20Career%20Academy&am=${price}&cu=INR`;
-      const waMsg = `Hello Ajeet Sir,%0AI want to purchase *${encodeURIComponent(packName)}* (₹${price}).%0APlease verify my payment and share my private Test Series Access Code.`;
-      document.getElementById('whatsappConfirmLink').href = `https://wa.me/918052764669?text=${waMsg}`;
-      document.getElementById('buyModal').classList.remove('hidden');
-    }
-
-    function closeBuyModal() {
-      document.getElementById('buyModal').classList.add('hidden');
-    }
-
-    // CBT ENGINE (Protected: Blocks direct console call if paid test is locked)
+    // CBT ENGINE
     let activeQuestions = [];
     let currentQ = 0;
     let userAnswers = [];
@@ -883,7 +889,8 @@
     }
 
     renderCourses();
-    loadTestsFromSheet();
+    updateLockUI();
+    syncSheetQuestions();
   </script>
 </body>
 </html>
